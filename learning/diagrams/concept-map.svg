@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <defs>
+    <style>
+      text { font-family: Inter, Arial, sans-serif; }
+      .title { font-size: 22px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13px; font-weight: 500; fill: #475569; }
+      .col-label { font-size: 13px; font-weight: 700; fill: #334155; }
+      .box-title { font-size: 14px; font-weight: 700; }
+      .box-sub { font-size: 12px; font-weight: 500; }
+      .edge-label { font-size: 11px; font-weight: 600; fill: #334155; }
+      .legend-text { font-size: 12px; font-weight: 500; fill: #334155; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1200" height="760" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <text x="600" y="56" text-anchor="middle" class="title">PyTorch Core Concept Map</text>
+  <text x="600" y="78" text-anchor="middle" class="subtitle">Relationships across Tensor storage, multi-dispatch, autograd, extensibility, and torch.compile</text>
+
+  <!-- Column 1 Header -->
+  <text x="170" y="114" text-anchor="middle" class="col-label">Data &amp; Memory Model</text>
+
+  <!-- Box 1: Tensor & TensorBase -->
+  <rect x="60" y="136" width="220" height="84" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+  <text x="170" y="164" text-anchor="middle" class="box-title" fill="#065F46">
+    <tspan x="170" dy="0">Tensor &amp;</tspan>
+    <tspan x="170" dy="18">TensorBase</tspan>
+    <tspan x="170" dy="18" class="box-sub">ATen/core/TensorBase.h</tspan>
+  </text>
+
+  <!-- Box 2: TensorImpl -->
+  <rect x="60" y="316" width="220" height="90" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+  <text x="170" y="344" text-anchor="middle" class="box-title" fill="#065F46">
+    <tspan x="170" dy="0">TensorImpl</tspan>
+    <tspan x="170" dy="18">Sizes, Strides, Keys</tspan>
+    <tspan x="170" dy="18" class="box-sub">c10/core/TensorImpl.h</tspan>
+  </text>
+
+  <!-- Box 3: StorageImpl -->
+  <rect x="60" y="502" width="220" height="84" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+  <text x="170" y="530" text-anchor="middle" class="box-title" fill="#065F46">
+    <tspan x="170" dy="0">StorageImpl</tspan>
+    <tspan x="170" dy="18">Owns DataPtr</tspan>
+    <tspan x="170" dy="18" class="box-sub">c10/core/StorageImpl.h</tspan>
+  </text>
+
+  <!-- Column 2 Header -->
+  <text x="580" y="114" text-anchor="middle" class="col-label">Dispatch &amp; Autograd Core</text>
+
+  <!-- Box 4: native_functions.yaml & torchgen -->
+  <rect x="460" y="136" width="240" height="84" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="580" y="164" text-anchor="middle" class="box-title" fill="#92400E">
+    <tspan x="580" dy="0">native_functions.yaml</tspan>
+    <tspan x="580" dy="18">torchgen Codegen</tspan>
+    <tspan x="580" dy="18" class="box-sub">torchgen/gen.py</tspan>
+  </text>
+
+  <!-- Box 5: DispatchKeySet -->
+  <rect x="460" y="274" width="240" height="84" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+  <text x="580" y="302" text-anchor="middle" class="box-title" fill="#065F46">
+    <tspan x="580" dy="0">DispatchKeySet</tspan>
+    <tspan x="580" dy="18">64-Bit Priority Mask</tspan>
+    <tspan x="580" dy="18" class="box-sub">c10/core/DispatchKeySet.h</tspan>
+  </text>
+
+  <!-- Box 6: c10::Dispatcher -->
+  <rect x="460" y="406" width="240" height="84" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+  <text x="580" y="434" text-anchor="middle" class="box-title" fill="#065F46">
+    <tspan x="580" dy="0">c10::Dispatcher</tspan>
+    <tspan x="580" dy="18">Unboxed &amp; Boxed Call</tspan>
+    <tspan x="580" dy="18" class="box-sub">ATen/core/dispatch/</tspan>
+  </text>
+
+  <!-- Box 7: AutogradMeta & Engine -->
+  <rect x="460" y="544" width="240" height="84" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="580" y="572" text-anchor="middle" class="box-title" fill="#92400E">
+    <tspan x="580" dy="0">AutogradMeta &amp;</tspan>
+    <tspan x="580" dy="18">Node / Engine</tspan>
+    <tspan x="580" dy="18" class="box-sub">torch/csrc/autograd/</tspan>
+  </text>
+
+  <!-- Column 3 Header -->
+  <text x="1020" y="114" text-anchor="middle" class="col-label">Extensibility &amp; Compilation</text>
+
+  <!-- Box 8: TorchDispatchMode -->
+  <rect x="900" y="136" width="240" height="84" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="1020" y="164" text-anchor="middle" class="box-title" fill="#1E3A8A">
+    <tspan x="1020" dy="0">TorchDispatchMode</tspan>
+    <tspan x="1020" dy="18">__torch_dispatch__</tspan>
+    <tspan x="1020" dy="18" class="box-sub">_python_dispatch.py</tspan>
+  </text>
+
+  <!-- Box 9: torch.library -->
+  <rect x="900" y="274" width="240" height="84" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="1020" y="302" text-anchor="middle" class="box-title" fill="#1E3A8A">
+    <tspan x="1020" dy="0">torch.library</tspan>
+    <tspan x="1020" dy="18">Custom Operators</tspan>
+    <tspan x="1020" dy="18" class="box-sub">torch/library.py</tspan>
+  </text>
+
+  <!-- Box 10: TorchDynamo & FX -->
+  <rect x="900" y="406" width="240" height="84" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="1020" y="434" text-anchor="middle" class="box-title" fill="#1E3A8A">
+    <tspan x="1020" dy="0">TorchDynamo &amp;</tspan>
+    <tspan x="1020" dy="18">FX GraphModule</tspan>
+    <tspan x="1020" dy="18" class="box-sub">torch/_dynamo/</tspan>
+  </text>
+
+  <!-- Box 11: AOTAutograd & TorchInductor -->
+  <rect x="900" y="544" width="240" height="84" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="1020" y="572" text-anchor="middle" class="box-title" fill="#1E3A8A">
+    <tspan x="1020" dy="0">AOTAutograd &amp;</tspan>
+    <tspan x="1020" dy="18">TorchInductor</tspan>
+    <tspan x="1020" dy="18" class="box-sub">torch/_inductor/</tspan>
+  </text>
+
+  <!-- Column 1 vertical arrows -->
+  <line x1="170" y1="220" x2="170" y2="316" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="142" y="258" width="56" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="170" y="271" text-anchor="middle" class="edge-label">wraps</text>
+
+  <line x1="170" y1="406" x2="170" y2="502" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="142" y="445" width="56" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="170" y="458" text-anchor="middle" class="edge-label">views</text>
+
+  <!-- Column 2 vertical arrows -->
+  <line x1="580" y1="220" x2="580" y2="274" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="525" y="238" width="110" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="580" y="251" text-anchor="middle" class="edge-label">registers schemas</text>
+
+  <line x1="580" y1="358" x2="580" y2="406" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="536" y="373" width="88" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="580" y="386" text-anchor="middle" class="edge-label">routes via</text>
+
+  <line x1="580" y1="490" x2="580" y2="544" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="526" y="508" width="108" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="580" y="521" text-anchor="middle" class="edge-label">records Node</text>
+
+  <!-- Column 3 vertical arrow -->
+  <line x1="1020" y1="490" x2="1020" y2="544" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="978" y="508" width="84" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="1020" y="521" text-anchor="middle" class="edge-label">lowers IR</text>
+
+  <!-- Cross-column arrows (Col 1 <-> Col 2) -->
+  <line x1="280" y1="342" x2="460" y2="316" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="330" y="317" width="80" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="370" y="330" text-anchor="middle" class="edge-label">carries keys</text>
+
+  <line x1="280" y1="382" x2="365" y2="382" stroke="#475569" stroke-width="1.8"/>
+  <line x1="365" y1="382" x2="365" y2="586" stroke="#475569" stroke-width="1.8"/>
+  <line x1="365" y1="586" x2="460" y2="586" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="320" y="476" width="90" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="365" y="489" text-anchor="middle" class="edge-label">holds meta</text>
+
+  <!-- Cross-column arrows (Col 3 -> Col 2) -->
+  <line x1="900" y1="178" x2="800" y2="178" stroke="#475569" stroke-width="1.8"/>
+  <line x1="800" y1="178" x2="800" y2="424" stroke="#475569" stroke-width="1.8"/>
+  <line x1="800" y1="424" x2="700" y2="424" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="752" y="218" width="96" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="800" y="231" text-anchor="middle" class="edge-label">intercepts ops</text>
+
+  <line x1="900" y1="316" x2="835" y2="316" stroke="#475569" stroke-width="1.8"/>
+  <line x1="835" y1="316" x2="835" y2="450" stroke="#475569" stroke-width="1.8"/>
+  <line x1="835" y1="450" x2="700" y2="450" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="786" y="348" width="98" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="835" y="361" text-anchor="middle" class="edge-label">registers ops</text>
+
+  <line x1="900" y1="450" x2="868" y2="450" stroke="#475569" stroke-width="1.8"/>
+  <line x1="868" y1="450" x2="868" y2="474" stroke="#475569" stroke-width="1.8"/>
+  <line x1="868" y1="474" x2="700" y2="474" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="755" y="465" width="98" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="804" y="478" text-anchor="middle" class="edge-label">captures ops</text>
+
+  <!-- Legend -->
+  <rect x="60" y="672" width="1080" height="36" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="84" y="683" width="14" height="14" rx="3" fill="#ECFDF5" stroke="#047857" stroke-width="1.5"/>
+  <text x="106" y="694" class="legend-text">C++ Core Runtime &amp; Storage</text>
+  <rect x="350" y="683" width="14" height="14" rx="3" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="372" y="694" class="legend-text">Codegen &amp; Autograd</text>
+  <rect x="570" y="683" width="14" height="14" rx="3" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="592" y="694" class="legend-text">Python Extensibility &amp; Compiler</text>
+</svg>

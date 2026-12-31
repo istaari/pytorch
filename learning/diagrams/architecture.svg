@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <defs>
+    <style>
+      text { font-family: Inter, Arial, sans-serif; }
+      .title { font-size: 22px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13px; font-weight: 500; fill: #475569; }
+      .lane-label { font-size: 13px; font-weight: 700; fill: #334155; }
+      .box-title { font-size: 14px; font-weight: 700; }
+      .box-sub { font-size: 12px; font-weight: 500; }
+      .edge-label { font-size: 11px; font-weight: 600; fill: #334155; }
+      .legend-text { font-size: 12px; font-weight: 500; fill: #334155; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1200" height="760" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <text x="600" y="56" text-anchor="middle" class="title">PyTorch Layered Architecture</text>
+  <text x="600" y="78" text-anchor="middle" class="subtitle">Python frontend, C++ dispatch and autograd runtime, ATen tensor core, and build-time codegen</text>
+
+  <!-- Layer 1 Container: Python Frontend & Compiler -->
+  <rect x="50" y="100" width="840" height="145" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="68" y="124" class="lane-label">1. Python Frontend &amp; Compiler Stack</text>
+
+  <!-- Box 1: Python API -->
+  <rect x="70" y="140" width="180" height="84" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="160" y="168" text-anchor="middle" class="box-title" fill="#1E3A8A">
+    <tspan x="160" dy="0">Python API</tspan>
+    <tspan x="160" dy="20" class="box-sub">torch/__init__.py</tspan>
+  </text>
+
+  <!-- Box 2: nn.Module & optim -->
+  <rect x="275" y="140" width="185" height="84" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="367" y="168" text-anchor="middle" class="box-title" fill="#1E3A8A">
+    <tspan x="367" dy="0">nn.Module &amp;</tspan>
+    <tspan x="367" dy="18">torch.optim</tspan>
+    <tspan x="367" dy="18" class="box-sub">torch/nn/modules/</tspan>
+  </text>
+
+  <!-- Box 3: TorchDynamo & FX -->
+  <rect x="485" y="140" width="185" height="84" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="577" y="168" text-anchor="middle" class="box-title" fill="#1E3A8A">
+    <tspan x="577" dy="0">TorchDynamo &amp;</tspan>
+    <tspan x="577" dy="18">FX Graph</tspan>
+    <tspan x="577" dy="18" class="box-sub">torch/_dynamo/</tspan>
+  </text>
+
+  <!-- Box 4: AOTAutograd & Inductor -->
+  <rect x="695" y="140" width="180" height="84" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="785" y="168" text-anchor="middle" class="box-title" fill="#1E3A8A">
+    <tspan x="785" dy="0">AOTAutograd &amp;</tspan>
+    <tspan x="785" dy="18">TorchInductor</tspan>
+    <tspan x="785" dy="18" class="box-sub">torch/_inductor/</tspan>
+  </text>
+
+  <!-- Layer 2 Container: C++ Bridge & Runtime -->
+  <rect x="50" y="290" width="840" height="145" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="68" y="314" class="lane-label">2. C++ Bridge, Autograd &amp; Dispatch Runtime</text>
+
+  <!-- Box 5: Python Bindings -->
+  <rect x="70" y="330" width="180" height="84" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+  <text x="160" y="358" text-anchor="middle" class="box-title" fill="#065F46">
+    <tspan x="160" dy="0">Python Bindings</tspan>
+    <tspan x="160" dy="18">THPVariable</tspan>
+    <tspan x="160" dy="18" class="box-sub">torch/csrc/ (_C)</tspan>
+  </text>
+
+  <!-- Box 6: Autograd Engine -->
+  <rect x="275" y="330" width="185" height="84" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="367" y="358" text-anchor="middle" class="box-title" fill="#92400E">
+    <tspan x="367" dy="0">Autograd Engine</tspan>
+    <tspan x="367" dy="18">Engine &amp; Node</tspan>
+    <tspan x="367" dy="18" class="box-sub">torch/csrc/autograd/</tspan>
+  </text>
+
+  <!-- Box 7: c10::Dispatcher -->
+  <rect x="485" y="330" width="185" height="84" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+  <text x="577" y="358" text-anchor="middle" class="box-title" fill="#065F46">
+    <tspan x="577" dy="0">c10::Dispatcher</tspan>
+    <tspan x="577" dy="18">DispatchKeySet</tspan>
+    <tspan x="577" dy="18" class="box-sub">aten/src/ATen/core/</tspan>
+  </text>
+
+  <!-- Box 8: Distributed -->
+  <rect x="695" y="330" width="180" height="84" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+  <text x="785" y="358" text-anchor="middle" class="box-title" fill="#065F46">
+    <tspan x="785" dy="0">Distributed</tspan>
+    <tspan x="785" dy="18">ProcessGroup</tspan>
+    <tspan x="785" dy="18" class="box-sub">c10d / torch/distributed/</tspan>
+  </text>
+
+  <!-- Layer 3 Container: Tensor Core & Backends -->
+  <rect x="50" y="480" width="840" height="150" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="68" y="504" class="lane-label">3. ATen Operators, c10 Core &amp; Hardware Kernels</text>
+
+  <!-- Box 9: ATen Native Ops -->
+  <rect x="70" y="522" width="240" height="86" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+  <text x="190" y="550" text-anchor="middle" class="box-title" fill="#065F46">
+    <tspan x="190" dy="0">ATen Native Ops</tspan>
+    <tspan x="190" dy="18">BinaryOps &amp; ufunc</tspan>
+    <tspan x="190" dy="18" class="box-sub">aten/src/ATen/native/</tspan>
+  </text>
+
+  <!-- Box 10: c10 Core -->
+  <rect x="350" y="522" width="240" height="86" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+  <text x="470" y="550" text-anchor="middle" class="box-title" fill="#065F46">
+    <tspan x="470" dy="0">c10 Core</tspan>
+    <tspan x="470" dy="18">TensorImpl &amp; Storage</tspan>
+    <tspan x="470" dy="18" class="box-sub">c10/core/</tspan>
+  </text>
+
+  <!-- Box 11: Hardware Kernels -->
+  <rect x="630" y="522" width="245" height="86" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="752" y="550" text-anchor="middle" class="box-title" fill="#92400E">
+    <tspan x="752" dy="0">Hardware Kernels</tspan>
+    <tspan x="752" dy="18">CPU, CUDA, MPS, XPU</tspan>
+    <tspan x="752" dy="18" class="box-sub">aten/src/ATen/native/*/</tspan>
+  </text>
+
+  <!-- Right Rail: Build & Codegen -->
+  <rect x="935" y="100" width="215" height="530" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="1042" y="126" text-anchor="middle" class="lane-label">Build &amp; Codegen</text>
+
+  <!-- Box 12: Codegen Pipeline -->
+  <rect x="955" y="255" width="175" height="190" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="1042" y="294" text-anchor="middle" class="box-title" fill="#92400E">
+    <tspan x="1042" dy="0">Codegen Pipeline</tspan>
+    <tspan x="1042" dy="22" class="box-sub">torchgen/gen.py</tspan>
+    <tspan x="1042" dy="20" class="box-sub">native_functions.yaml</tspan>
+    <tspan x="1042" dy="20" class="box-sub">derivatives.yaml</tspan>
+    <tspan x="1042" dy="20" class="box-sub">tools/autograd/</tspan>
+    <tspan x="1042" dy="20" class="box-sub">cmake/Codegen.cmake</tspan>
+  </text>
+
+  <!-- Arrows within Layer 1 -->
+  <line x1="250" y1="182" x2="275" y2="182" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="460" y1="182" x2="485" y2="182" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="670" y1="182" x2="695" y2="182" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Arrows Layer 1 -> Layer 2 -->
+  <line x1="160" y1="224" x2="160" y2="330" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="122" y="258" width="76" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="160" y="271" text-anchor="middle" class="edge-label">C API call</text>
+
+  <line x1="785" y1="224" x2="785" y2="262" stroke="#475569" stroke-width="1.8"/>
+  <line x1="785" y1="262" x2="577" y2="262" stroke="#475569" stroke-width="1.8"/>
+  <line x1="577" y1="262" x2="577" y2="330" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="630" y="253" width="102" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="681" y="266" text-anchor="middle" class="edge-label">lowered ops</text>
+
+  <!-- Arrows within Layer 2 -->
+  <line x1="250" y1="372" x2="275" y2="372" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="460" y1="372" x2="485" y2="372" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="670" y1="372" x2="695" y2="372" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Arrows Layer 2 -> Layer 3 -->
+  <line x1="577" y1="414" x2="577" y2="458" stroke="#475569" stroke-width="1.8"/>
+  <line x1="577" y1="458" x2="190" y2="458" stroke="#475569" stroke-width="1.8"/>
+  <line x1="190" y1="458" x2="190" y2="522" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="318" y="449" width="132" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="384" y="462" text-anchor="middle" class="edge-label">dispatch to kernel</text>
+
+  <!-- Arrows within Layer 3 -->
+  <line x1="310" y1="565" x2="350" y2="565" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="590" y1="565" x2="630" y2="565" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Codegen arrows (Right Rail -> Layers 2 & 3) -->
+  <line x1="955" y1="310" x2="912" y2="310" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <line x1="912" y1="310" x2="912" y2="274" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <line x1="912" y1="274" x2="195" y2="274" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <line x1="195" y1="274" x2="195" y2="330" stroke="#B45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <rect x="275" y="265" width="160" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="355" y="278" text-anchor="middle" class="edge-label" fill="#92400E">generates bindings &amp; grads</text>
+
+  <line x1="955" y1="395" x2="912" y2="395" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <line x1="912" y1="395" x2="912" y2="652" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <line x1="912" y1="652" x2="190" y2="652" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <line x1="190" y1="652" x2="190" y2="608" stroke="#B45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <rect x="470" y="643" width="168" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="554" y="656" text-anchor="middle" class="edge-label" fill="#92400E">generates op registrations</text>
+
+  <!-- Legend -->
+  <rect x="50" y="678" width="1100" height="36" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="74" y="689" width="14" height="14" rx="3" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="96" y="700" class="legend-text">Python Frontend &amp; Compiler</text>
+  <rect x="330" y="689" width="14" height="14" rx="3" fill="#ECFDF5" stroke="#047857" stroke-width="1.5"/>
+  <text x="352" y="700" class="legend-text">C++ Bridge, Dispatcher &amp; Tensor Core</text>
+  <rect x="650" y="689" width="14" height="14" rx="3" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="672" y="700" class="legend-text">Autograd, Codegen &amp; Hardware Kernels</text>
+</svg>

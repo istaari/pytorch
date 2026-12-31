@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <defs>
+    <style>
+      text { font-family: Inter, Arial, sans-serif; }
+      .title { font-size: 22px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13px; font-weight: 500; fill: #475569; }
+      .lane-label { font-size: 13px; font-weight: 700; fill: #334155; }
+      .box-title { font-size: 14px; font-weight: 700; }
+      .box-sub { font-size: 11px; font-weight: 500; }
+      .edge-label { font-size: 11px; font-weight: 600; fill: #334155; }
+      .legend-text { font-size: 12px; font-weight: 500; fill: #334155; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1200" height="760" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <text x="600" y="56" text-anchor="middle" class="title">End-to-End Trace: torch.add Forward and loss.backward Reverse</text>
+  <text x="600" y="78" text-anchor="middle" class="subtitle">Tracing c = torch.add(a, b, alpha=2.0); loss = c.sum(); loss.backward() across Python and C++</text>
+
+  <!-- Forward Lane -->
+  <rect x="46" y="102" width="1108" height="148" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="64" y="126" class="lane-label">Forward Pass (Left to Right)</text>
+
+  <!-- Box 1: Python Call -->
+  <rect x="60" y="144" width="160" height="84" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="140" y="172" text-anchor="middle" class="box-title" fill="#1E3A8A">
+    <tspan x="140" dy="0">1. Python Call</tspan>
+    <tspan x="140" dy="18">torch.add(a, b)</tspan>
+    <tspan x="140" dy="18" class="box-sub">torch/__init__.py</tspan>
+  </text>
+
+  <!-- Box 2: C++ Binding -->
+  <rect x="244" y="144" width="160" height="84" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+  <text x="324" y="172" text-anchor="middle" class="box-title" fill="#065F46">
+    <tspan x="324" dy="0">2. C++ Binding</tspan>
+    <tspan x="324" dy="18">THPVariable</tspan>
+    <tspan x="324" dy="18" class="box-sub">gen_python_functions</tspan>
+  </text>
+
+  <!-- Box 3: Dispatcher -->
+  <rect x="428" y="144" width="160" height="84" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+  <text x="508" y="172" text-anchor="middle" class="box-title" fill="#065F46">
+    <tspan x="508" dy="0">3. Dispatcher</tspan>
+    <tspan x="508" dy="18">DispatchKeySet</tspan>
+    <tspan x="508" dy="18" class="box-sub">Dispatcher::call</tspan>
+  </text>
+
+  <!-- Box 4: Autograd Key -->
+  <rect x="612" y="144" width="160" height="84" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="692" y="172" text-anchor="middle" class="box-title" fill="#92400E">
+    <tspan x="692" dy="0">4. Autograd Key</tspan>
+    <tspan x="692" dy="18">AddBackward0</tspan>
+    <tspan x="692" dy="18" class="box-sub">gen_variable_type</tspan>
+  </text>
+
+  <!-- Box 5: Meta & Iterator -->
+  <rect x="796" y="144" width="160" height="84" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+  <text x="876" y="172" text-anchor="middle" class="box-title" fill="#065F46">
+    <tspan x="876" dy="0">5. Meta &amp; Iter</tspan>
+    <tspan x="876" dy="18">TORCH_META_FUNC2</tspan>
+    <tspan x="876" dy="18" class="box-sub">BinaryOps.cpp</tspan>
+  </text>
+
+  <!-- Box 6: CPU Kernel -->
+  <rect x="980" y="144" width="160" height="84" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="1060" y="172" text-anchor="middle" class="box-title" fill="#92400E">
+    <tspan x="1060" dy="0">6. CPU Kernel</tspan>
+    <tspan x="1060" dy="18">ufunc::add</tspan>
+    <tspan x="1060" dy="18" class="box-sub">ufunc/add.h</tspan>
+  </text>
+
+  <!-- Forward Arrows -->
+  <line x1="220" y1="186" x2="244" y2="186" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="404" y1="186" x2="428" y2="186" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="588" y1="186" x2="612" y2="186" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="772" y1="186" x2="796" y2="186" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="956" y1="186" x2="980" y2="186" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Middle Corridor: Turnaround & Graph Edge Annotation -->
+  <line x1="1060" y1="228" x2="1060" y2="438" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="965" y="316" width="185" height="34" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="1057" y="331" text-anchor="middle" class="edge-label">c.sum() builds SumBackward0;</text>
+  <text x="1057" y="344" text-anchor="middle" class="edge-label">user calls loss.backward()</text>
+
+  <!-- Dashed Graph Edge Link: Box 4 -> Box 11 -->
+  <line x1="692" y1="228" x2="692" y2="298" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="692" y1="298" x2="324" y2="298" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="324" y1="298" x2="324" y2="438" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-amber)"/>
+  <rect x="405" y="287" width="210" height="22" rx="4" fill="#F8FAFC"/>
+  <text x="510" y="302" text-anchor="middle" class="edge-label" fill="#92400E">recorded Edge to AddBackward0 Node</text>
+
+  <!-- Backward Lane -->
+  <rect x="46" y="396" width="1108" height="148" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="64" y="420" class="lane-label">Backward Pass (Right to Left)</text>
+
+  <!-- Box 12: Leaf Grads -->
+  <rect x="60" y="438" width="160" height="84" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="140" y="466" text-anchor="middle" class="box-title" fill="#1E3A8A">
+    <tspan x="140" dy="0">12. Leaf Grads</tspan>
+    <tspan x="140" dy="18">a.grad &amp; b.grad</tspan>
+    <tspan x="140" dy="18" class="box-sub">AccumulateGrad</tspan>
+  </text>
+
+  <!-- Box 11: ReadyQueue -->
+  <rect x="244" y="438" width="160" height="84" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="324" y="466" text-anchor="middle" class="box-title" fill="#92400E">
+    <tspan x="324" dy="0">11. ReadyQueue</tspan>
+    <tspan x="324" dy="18">AddBackward0</tspan>
+    <tspan x="324" dy="18" class="box-sub">derivatives.yaml</tspan>
+  </text>
+
+  <!-- Box 10: C++ Engine -->
+  <rect x="428" y="438" width="160" height="84" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="508" y="466" text-anchor="middle" class="box-title" fill="#92400E">
+    <tspan x="508" dy="0">10. C++ Engine</tspan>
+    <tspan x="508" dy="18">Engine::execute</tspan>
+    <tspan x="508" dy="18" class="box-sub">autograd/engine.h</tspan>
+  </text>
+
+  <!-- Box 9: Python Engine -->
+  <rect x="612" y="438" width="160" height="84" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+  <text x="692" y="466" text-anchor="middle" class="box-title" fill="#065F46">
+    <tspan x="692" dy="0">9. Python Engine</tspan>
+    <tspan x="692" dy="18">THPEngine</tspan>
+    <tspan x="692" dy="18" class="box-sub">python_engine.cpp</tspan>
+  </text>
+
+  <!-- Box 8: Autograd API -->
+  <rect x="796" y="438" width="160" height="84" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="876" y="466" text-anchor="middle" class="box-title" fill="#1E3A8A">
+    <tspan x="876" dy="0">8. Autograd API</tspan>
+    <tspan x="876" dy="18">autograd.backward</tspan>
+    <tspan x="876" dy="18" class="box-sub">autograd/__init__.py</tspan>
+  </text>
+
+  <!-- Box 7: Tensor.backward -->
+  <rect x="980" y="438" width="160" height="84" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="1060" y="466" text-anchor="middle" class="box-title" fill="#1E3A8A">
+    <tspan x="1060" dy="0">7. Tensor Method</tspan>
+    <tspan x="1060" dy="18">Tensor.backward</tspan>
+    <tspan x="1060" dy="18" class="box-sub">torch/_tensor.py</tspan>
+  </text>
+
+  <!-- Backward Arrows (Right to Left) -->
+  <line x1="980" y1="480" x2="956" y2="480" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="796" y1="480" x2="772" y2="480" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="612" y1="480" x2="588" y2="480" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="428" y1="480" x2="404" y2="480" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="244" y1="480" x2="220" y2="480" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Result Summary Strip -->
+  <rect x="46" y="576" width="1108" height="64" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="602" class="edge-label">Result:</text>
+  <text x="122" y="602" class="legend-text">Forward computes c = a + 2.0 * b = [10.0, 13.0] via TensorIteratorBase and ufunc::add.</text>
+  <text x="122" y="624" class="legend-text">Backward executes AddBackward0 and accumulates a.grad = [1.0, 1.0] and b.grad = [2.0, 2.0].</text>
+
+  <!-- Legend -->
+  <rect x="46" y="672" width="1108" height="36" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="70" y="683" width="14" height="14" rx="3" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="92" y="694" class="legend-text">Python Frontend</text>
+  <rect x="260" y="683" width="14" height="14" rx="3" fill="#ECFDF5" stroke="#047857" stroke-width="1.5"/>
+  <text x="282" y="694" class="legend-text">C++ Bridge &amp; Dispatcher</text>
+  <rect x="500" y="683" width="14" height="14" rx="3" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="522" y="694" class="legend-text">Autograd Graph &amp; Compute Kernel</text>
+</svg>
